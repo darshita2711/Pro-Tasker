@@ -3,8 +3,11 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 
+// Import database connection
+import connectDB from "./config/db.js";
 // Load environment variables
 dotenv.config();
+
 
 // Create Express application
 const app = express();
@@ -18,10 +21,18 @@ app.get("/", (req, res) => {
   res.send("Welcome to Pro-Tasker API!");
 });
 
-// Get port from environment variables
-const PORT = process.env.PORT || 5000;
+// Start server after connecting to database
+const startServer = async () => {
+  // Connect to MongoDB first
+  await connectDB();
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`Pro-Tasker server running on port ${PORT}`);
-});
+  // Start Express server
+  const PORT = process.env.PORT || 5000;
+
+  app.listen(PORT, () => {
+    console.log(`Pro-Tasker server running on port ${PORT}`);
+  });
+};
+
+// Start the server
+startServer();
