@@ -5,6 +5,8 @@ import dotenv from "dotenv";
 
 // import authRoutes from "./routes/authRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
+// import projectRoutes from "./routes/projectRoutes.js";
+import projectRoutes from "./routes/projectRoutes.js";
 
 
 // Import database connection
@@ -22,6 +24,9 @@ app.use(express.json());
 
 // Authentication routes
 app.use("/api/auth", authRoutes);
+// Project routes
+app.use("/api/projects", projectRoutes);
+
 // Test route
 app.get("/", (req, res) => {
   res.send("Welcome to Pro-Tasker API!");
