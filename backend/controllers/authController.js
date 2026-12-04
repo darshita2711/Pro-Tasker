@@ -124,3 +124,15 @@ export const loginUser = async (req, res) => {
     });
   }
 };
+
+// this function returns the currently logged-in user's information based on the JWT token provided in the request headers.
+//  It assumes that the protect middleware has already verified the token and attached the user object to req.user.
+export const getMe = async (req, res) => {
+  return res.status(200).json({
+    user: {
+      id: req.user._id,
+      name: req.user.name,
+      email: req.user.email,
+    },
+  });
+};
