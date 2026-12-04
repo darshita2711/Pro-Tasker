@@ -53,5 +53,12 @@ const startServer = async () => {
   });
 };
 
+
+// Handle requests to routes that do not exist
+app.use((req, res) => {
+  res.status(404).json({
+    message: "API route not found",
+  });
+});
 // Start the server
 startServer();
