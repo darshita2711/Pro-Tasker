@@ -143,3 +143,45 @@ export const updateProject = async (req, res) => {
     });
   }
 };
+
+
+
+// Delete a project
+export const deleteProject = async (req, res) => {
+  try {
+    const project = await Project.findOne({
+      _id: req.params.id,
+      owner: req.user._id,
+    });
+
+    if (!project) {
+      return res.status(404).json({
+        message: "Project not found",
+      });
+    }
+
+    // Delete all tasks belonging to this project
+    await Task.deleteMany({
+      project: project._id,
+    });
+
+    // Delete the project
+    await project.deleteOne();
+
+    return res.status(200).json({
+      message: "Project and its tasks deleted successfully",
+    });
+  } catch (error) {
+    console.error("Delete project error:", error);
+
+    if (error.name === "CastError") {
+      return res.status(400).json({
+        message: "Invalid project ID",
+      });
+    }
+
+    return res.status(500).json({
+      message: "Server error while deleting project",
+    });
+  }
+};
