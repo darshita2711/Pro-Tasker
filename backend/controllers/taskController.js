@@ -146,3 +146,97 @@ export const getTaskById = async (req, res) => {
     });
   }
 };
+
+
+
+// Update an existing task
+export const updateTask = async (req, res) => {
+  try {
+    const { projectId, taskId } = req.params;
+
+    const {
+      title,
+      description,
+      status,
+      priority,
+      dueDate,
+    } = req.body;
+
+    // Verify project ownership
+    const project = await Project.findOne({
+      _id: projectId,
+      owner: req.user._id,
+    });
+
+    if (!project) {
+      return res.status(404).json({
+        message: "Project not found",
+      });
+    }
+
+    // Find task inside the selected project
+    const task = await Task.findOne({
+      _id: taskId,
+      project: project._id,
+      createdBy: req.user._id,
+    });
+
+    if (!task) {
+      return res.status(404).json({
+        message: "Task not found",
+      });
+    }
+
+    // Update only the fields provided
+    if (title !== undefined) {
+      if (!title.trim()) {
+        return res.status(400).json({
+          message: "Task title cannot be empty",
+        });
+      }
+
+      task.title = title;
+    }
+
+    if (description !== undefined) {
+      task.description = description;
+    }
+
+    if (status !== undefined) {
+      task.status = status;
+    }
+
+    if (priority !== undefined) {
+      task.priority = priority;
+    }
+
+    if (dueDate !== undefined) {
+      task.dueDate = dueDate || null;
+    }
+
+    const updatedTask = await task.save();
+
+    return res.status(200).json({
+      message: "Task updated successfully",
+      task: updatedTask,
+    });
+  } catch (error) {
+    console.error("Update task error:", error);
+
+    if (error.name === "CastError") {
+      return res.status(400).json({
+        message: "Invalid project ID or task ID",
+      });
+    }
+
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        message: error.message,
+      });
+    }
+
+    return res.status(500).json({
+      message: "Server error while updating task",
+    });
+  }
+};
