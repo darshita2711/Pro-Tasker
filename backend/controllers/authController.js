@@ -1,6 +1,8 @@
 // this file is responsible for handling user registration and authentication logic
 // Import User model
 import User from "../models/User.js";
+import jwt from "jsonwebtoken";
+
 
 // Register a new user
 export const registerUser = async (req, res) => {
@@ -53,6 +55,72 @@ export const registerUser = async (req, res) => {
 
     return res.status(500).json({
       message: "Server error during registration",
+    });
+  }
+};
+
+// -------------//
+// Login an existing user 
+// ------------- //
+
+
+export const loginUser = async (req, res) => {
+  try {
+    // Get email and password from request body
+    const { email, password } = req.body;
+
+    // Validate required fields
+    if (!email || !password) {
+      return res.status(400).json({
+        message: "Please provide email and password",
+      });
+    }
+
+    // Find user and explicitly include the hidden password field
+    const user = await User.findOne({
+      email: email.toLowerCase().trim(),
+    }).select("+password");
+
+    // Check whether user exists
+    if (!user) {
+      return res.status(401).json({
+        message: "Invalid email or password",
+      });
+    }
+
+    // Compare entered password with stored hashed password
+    const isPasswordCorrect = await user.comparePassword(password);
+
+    if (!isPasswordCorrect) {
+      return res.status(401).json({
+        message: "Invalid email or password",
+      });
+    }
+
+    // Generate JWT token
+    const token = jwt.sign(
+      { userId: user._id },
+      process.env.JWT_SECRET,
+      {
+        expiresIn: process.env.JWT_EXPIRES_IN || "1d",
+      }
+    );
+
+    // Send successful login response
+    return res.status(200).json({
+      message: "Login successful",
+      token,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+      },
+    });
+  } catch (error) {
+    console.error("Login error:", error);
+
+    return res.status(500).json({
+      message: "Server error during login",
     });
   }
 };

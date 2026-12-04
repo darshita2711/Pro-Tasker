@@ -3,13 +3,16 @@
 import express from "express";
 
 // Import registration controller
-import { registerUser } from "../controllers/authController.js";
+import { registerUser, loginUser } from "../controllers/authController.js";
 
 // Create router
 const router = express.Router();
 
 // Registration endpoint
 router.post("/register", registerUser);
+
+// Login endpoint
+router.post("/login", loginUser);
 
 // Export router
 export default router;
