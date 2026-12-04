@@ -53,3 +53,37 @@ export const getProjects = async (req, res) => {
     });
   }
 };
+
+
+// Get one project by ID
+export const getProjectById = async (req, res) => {
+  try {
+    const project = await Project.findOne({
+      _id: req.params.id,
+      owner: req.user._id,
+    });
+
+    if (!project) {
+      return res.status(404).json({
+        message: "Project not found",
+      });
+    }
+
+    return res.status(200).json({
+      project,
+    });
+  } catch (error) {
+    console.error("Get project error:", error);
+
+    // Handle an invalid MongoDB ID
+    if (error.name === "CastError") {
+      return res.status(400).json({
+        message: "Invalid project ID",
+      });
+    }
+
+    return res.status(500).json({
+      message: "Server error while fetching project",
+    });
+  }
+};
