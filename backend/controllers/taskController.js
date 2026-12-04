@@ -54,3 +54,95 @@ export const createTask = async (req, res) => {
     });
   }
 };
+
+// get all tasks for a specific project so need projectId in params
+export const getTasks = async (req, res) => {
+  try {
+    const { projectId } = req.params;
+
+    // Verify that the project belongs to the logged-in user
+    const project = await Project.findOne({
+      _id: projectId,
+      owner: req.user._id,
+    });
+
+    if (!project) {
+      return res.status(404).json({
+        message: "Project not found",
+      });
+    }
+
+    // Find all tasks inside this project
+    const tasks = await Task.find({
+      project: project._id,
+      createdBy: req.user._id,
+    }).sort({ createdAt: -1 });
+
+    return res.status(200).json({
+      count: tasks.length,
+      tasks,
+    });
+  } catch (error) {
+    console.error("Get tasks error:", error);
+
+    if (error.name === "CastError") {
+      return res.status(400).json({
+        message: "Invalid project ID",
+      });
+    }
+
+    return res.status(500).json({
+      message: "Server error while fetching tasks",
+    });
+  }
+};
+
+
+
+// Get one task by ID
+export const getTaskById = async (req, res) => {
+  try {
+    const { projectId, taskId } = req.params;
+
+    // Verify project ownership
+    const project = await Project.findOne({
+      _id: projectId,
+      owner: req.user._id,
+    });
+
+    if (!project) {
+      return res.status(404).json({
+        message: "Project not found",
+      });
+    }
+
+    // Find the task inside the selected project
+    const task = await Task.findOne({
+      _id: taskId,
+      project: project._id,
+      createdBy: req.user._id,
+    });
+
+    if (!task) {
+      return res.status(404).json({
+        message: "Task not found",
+      });
+    }
+
+    return res.status(200).json({
+      task,
+    });
+  } catch (error) {
+    console.error("Get task error:", error);
+
+    if (error.name === "CastError") {
+      return res.status(400).json({
+        message: "Invalid project ID or task ID",
+      });
+    }
+
+    return res.status(500).json({
+      message: "Server error while fetching task",
+    });
+  }
+};
