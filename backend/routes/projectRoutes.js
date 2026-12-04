@@ -1,5 +1,7 @@
 import express from "express";
-import { createProject,getProjects,getProjectById} from "../controllers/projectController.js";
+import { createProject,getProjects,getProjectById , updateProject} 
+
+from "../controllers/projectController.js";
 import { protect } from "../middleware/auth.js";
 
 const router = express.Router();
@@ -13,4 +15,6 @@ router.get("/", protect, getProjects);
 // Get one project by ID
 router.get("/:id", protect, getProjectById);
 
+// Update a project by ID
+router.put("/:id", protect, updateProject);
 export default router;

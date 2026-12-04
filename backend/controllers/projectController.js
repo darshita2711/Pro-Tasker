@@ -87,3 +87,59 @@ export const getProjectById = async (req, res) => {
     });
   }
 };
+
+
+// Update an existing project
+export const updateProject = async (req, res) => {
+  try {
+    const { name, description } = req.body;
+    
+    // Find the project by ID and ensure it belongs to the logged-in user
+    const project = await Project.findOne({
+      _id: req.params.id,
+      owner: req.user._id,
+    });
+    // Check if the project exists
+    if (!project) {
+      return res.status(404).json({
+        message: "Project not found",
+      });
+    }
+
+    // Update only the fields provided
+    if (name !== undefined) {
+      if (!name.trim()) {
+        return res.status(400).json({
+          message: "Project name cannot be empty",
+        });
+      }
+
+      project.name = name;
+    }
+    // Update description if provided
+    if (description !== undefined) {
+      project.description = description;
+    }
+
+    // Save the updated project
+    const updatedProject = await project.save();
+
+    return res.status(200).json({
+      message: "Project updated successfully",
+      project: updatedProject,
+    });
+  } catch (error) {
+    console.error("Update project error:", error);
+    
+    // Handle an invalid MongoDB ID
+    if (error.name === "CastError") {
+      return res.status(400).json({
+        message: "Invalid project ID",
+      });
+    }
+    // Handle validation errors
+    return res.status(500).json({
+      message: "Server error while updating project",
+    });
+  }
+};
