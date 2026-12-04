@@ -1,0 +1,56 @@
+import Task from "../models/Task.js";
+import Project from "../models/Project.js";
+
+export const createTask = async (req, res) => {
+  try {
+    const { title, description, priority, dueDate } = req.body;
+
+    const { projectId } = req.params;
+
+    // Check required task title
+    if (!title || !title.trim()) {
+      return res.status(400).json({
+        message: "Task title is required",
+      });
+    }
+
+    // Check that the project exists and belongs to this user
+    const project = await Project.findOne({
+      _id: projectId,
+      owner: req.user._id,
+    });
+
+    if (!project) {
+      return res.status(404).json({
+        message: "Project not found",
+      });
+    }
+
+    // Create task inside the project
+    const task = await Task.create({
+      title,
+      description,
+      priority,
+      dueDate: dueDate || null,
+      project: project._id,
+      createdBy: req.user._id,
+    });
+
+    return res.status(201).json({
+      message: "Task created successfully",
+      task,
+    });
+  } catch (error) {
+    console.error("Create task error:", error);
+
+    if (error.name === "CastError") {
+      return res.status(400).json({
+        message: "Invalid project ID or task data",
+      });
+    }
+
+    return res.status(500).json({
+      message: "Server error while creating task",
+    });
+  }
+};

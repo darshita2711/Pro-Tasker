@@ -8,6 +8,8 @@ import authRoutes from "./routes/authRoutes.js";
 // import projectRoutes from "./routes/projectRoutes.js";
 import projectRoutes from "./routes/projectRoutes.js";
 
+import taskRoutes from "./routes/taskRoutes.js";
+
 
 // Import database connection
 import connectDB from "./config/db.js";
@@ -26,6 +28,9 @@ app.use(express.json());
 app.use("/api/auth", authRoutes);
 // Project routes
 app.use("/api/projects", projectRoutes);
+
+// Task routes
+app.use("/api/tasks", taskRoutes);
 
 // Test route
 app.get("/", (req, res) => {
