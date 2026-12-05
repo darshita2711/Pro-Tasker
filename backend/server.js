@@ -53,11 +53,27 @@ const startServer = async () => {
   });
 };
 
+// Temporary route to test centralized error handling
+app.get("/test-error", (req, res, next) => {
+  const error = new Error("This is a test server error");
+  error.statusCode = 500;
+
+  next(error);
+});
 
 // Handle requests to routes that do not exist
 app.use((req, res) => {
   res.status(404).json({
     message: "API route not found",
+  });
+});
+
+// Centralized error-handling middleware
+app.use((err, req, res, next) => {
+  console.error("Server Error:", err);
+
+  res.status(err.statusCode || 500).json({
+    message: err.message || "Internal Server Error",
   });
 });
 // Start the server

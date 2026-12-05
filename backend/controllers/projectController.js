@@ -2,7 +2,7 @@ import Project from "../models/Project.js";
 import Task from "../models/Task.js";
 
 // Create a new project
-export const createProject = async (req, res) => {
+export const createProject = async (req, res,next) => {
   try {
     const { name, description } = req.body;
 
@@ -26,10 +26,10 @@ export const createProject = async (req, res) => {
     });
   } catch (error) {
     console.error("Create project error:", error);
-
-    return res.status(500).json({
-      message: "Server error while creating project",
-    });
+    next(error);
+    // return res.status(500).json({
+    //   message: "Server error while creating project",
+    // });
   }
 };
 
