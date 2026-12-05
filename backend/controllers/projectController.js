@@ -133,6 +133,11 @@ export const updateProject = async (req, res,next) => {
     }
     console.error("Update project error:", error);
     // Handle validation errors
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        message: error.message,
+      });
+    }
     next(error);
     // return res.status(500).json({
     //   message: "Server error while updating project",

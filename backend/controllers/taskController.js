@@ -1,7 +1,7 @@
 import Task from "../models/Task.js";
 import Project from "../models/Project.js";
 
-export const createTask = async (req, res) => {
+export const createTask = async (req, res,next) => {
     try {
         const { title, description, priority, dueDate } = req.body;
 
@@ -54,9 +54,16 @@ export const createTask = async (req, res) => {
             });
         }
 
-        return res.status(500).json({
-            message: "Server error while creating task",
-        });
+        if (error.name === "ValidationError") {
+            return res.status(400).json({
+                message: error.message,
+            });
+        }
+        console.error("Create task error:", error.message);
+        next(error);
+        // return res.status(500).json({
+        //     message: "Server error while creating task",
+        // });
     }
 };
 
