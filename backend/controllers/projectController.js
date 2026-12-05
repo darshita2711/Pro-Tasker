@@ -35,7 +35,7 @@ export const createProject = async (req, res,next) => {
 
 
 // Get all projects for the logged-in user
-export const getProjects = async (req, res) => {
+export const getProjects = async (req, res,next) => {
   try {
     const projects = await Project.find({
       owner: req.user._id,
@@ -47,16 +47,12 @@ export const getProjects = async (req, res) => {
     });
   } catch (error) {
     console.error("Get projects error:", error);
-
-    return res.status(500).json({
-      message: "Server error while fetching projects",
-    });
+    next(error);
   }
 };
 
-
 // Get one project by ID
-export const getProjectById = async (req, res) => {
+export const getProjectById = async (req, res,next) => {
   try {
     const project = await Project.findOne({
       _id: req.params.id,
@@ -73,24 +69,23 @@ export const getProjectById = async (req, res) => {
       project,
     });
   } catch (error) {
-    console.error("Get project error:", error);
-
     // Handle an invalid MongoDB ID
     if (error.name === "CastError") {
       return res.status(400).json({
         message: "Invalid project ID",
       });
     }
-
-    return res.status(500).json({
-      message: "Server error while fetching project",
-    });
+    console.error("Get project error:", error);
+    next(error);
+    // return res.status(500).json({
+    //   message: "Server error while fetching project",
+    // });
   }
 };
 
 
 // Update an existing project
-export const updateProject = async (req, res) => {
+export const updateProject = async (req, res,next) => {
   try {
     const { name, description } = req.body;
     
@@ -129,25 +124,26 @@ export const updateProject = async (req, res) => {
       project: updatedProject,
     });
   } catch (error) {
-    console.error("Update project error:", error);
-    
+  
     // Handle an invalid MongoDB ID
     if (error.name === "CastError") {
       return res.status(400).json({
         message: "Invalid project ID",
       });
     }
+    console.error("Update project error:", error);
     // Handle validation errors
-    return res.status(500).json({
-      message: "Server error while updating project",
-    });
+    next(error);
+    // return res.status(500).json({
+    //   message: "Server error while updating project",
+    // });
   }
 };
 
 
 
 // Delete a project
-export const deleteProject = async (req, res) => {
+export const deleteProject = async (req, res,next) => {
   try {
     const project = await Project.findOne({
       _id: req.params.id,
@@ -172,16 +168,17 @@ export const deleteProject = async (req, res) => {
       message: "Project and its tasks deleted successfully",
     });
   } catch (error) {
-    console.error("Delete project error:", error);
+    // console.error("Delete project error:", error);
 
     if (error.name === "CastError") {
       return res.status(400).json({
         message: "Invalid project ID",
       });
     }
-
-    return res.status(500).json({
-      message: "Server error while deleting project",
-    });
+    console.error("Delete project error:", error);
+    next(error);
+    // return res.status(500).json({
+    //   message: "Server error while deleting project",
+    // });
   }
 };
