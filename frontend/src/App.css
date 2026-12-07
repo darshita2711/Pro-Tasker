@@ -139,3 +139,60 @@
   font-weight: bold;
   margin-top: 15px;
 }
+
+
+
+/* Recent Projects */
+.recent-projects {
+  margin-top: 40px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.section-header h2 {
+  color: #1e293b;
+  font-size: 22px;
+}
+
+.view-all-btn {
+  background: none;
+  border: none;
+  color: #4f46e5;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.project-card {
+  padding: 22px;
+  background-color: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.project-card h3 {
+  color: #1e293b;
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.project-card p {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.project-date {
+  color: #94a3b8;
+  font-size: 12px;
+}
