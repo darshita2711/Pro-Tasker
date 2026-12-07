@@ -21,7 +21,6 @@
 /* Navigation bar */
 .navbar {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   padding: 20px 40px;
   background-color: #ffffff;
@@ -32,6 +31,7 @@
   font-size: 24px;
   font-weight: bold;
   color: #4f46e5;
+  margin-right: 120px;
 }
 
 .navbar-links {
@@ -39,21 +39,38 @@
   gap: 30px;
 }
 
+.navbar-auth {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
 .navbar-links a {
   text-decoration: none;
   color: #475569;
   font-size: 15px;
+  font-weight: 500;
 }
 
 .navbar-links a:hover {
   color: #4f46e5;
 }
 
-.navbar-button {
+.login-button,
+.register-button {
   padding: 10px 20px;
-  background-color: #4f46e5;
-  color: white;
-  border: none;
   border-radius: 6px;
   cursor: pointer;
+}
+
+.login-button {
+  background: white;
+  color: #4f46e5;
+  border: 1px solid #4f46e5;
+}
+
+.register-button {
+  background: #4f46e5;
+  color: white;
+  border: 1px solid #4f46e5;
 }

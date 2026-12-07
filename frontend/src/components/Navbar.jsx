@@ -12,9 +12,10 @@ function Navbar() {
         <a href="#tasks">Tasks</a>
       </div>
 
-      <button className="navbar-button">
-        Login
-      </button>
+     <div className="navbar-auth">
+        <button className="login-button">Login</button>
+        <button className="register-button">Register</button>
+      </div>
     </nav>
   );
 }
