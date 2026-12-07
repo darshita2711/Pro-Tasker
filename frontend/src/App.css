@@ -408,3 +408,56 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Tasks Page */
+
+.tasks-page {
+  padding: 30px 40px;
+}
+
+.tasks-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.tasks-header h1 {
+  margin-bottom: 8px;
+}
+
+.tasks-header p {
+  color: #64748b;
+}
+
+.task-filters {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.task-filters select {
+  padding: 10px 15px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: white;
+  color: #334155;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .tasks-page {
+    padding: 20px;
+  }
+
+  .tasks-header {
+    align-items: flex-start;
+    gap: 15px;
+    flex-direction: column;
+  }
+
+  .task-filters {
+    flex-wrap: wrap;
+  }
+}
