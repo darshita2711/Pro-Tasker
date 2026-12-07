@@ -1,5 +1,6 @@
-
+import { useNavigate } from "react-router-dom";
 function Projects() {
+    const navigate = useNavigate();
   return (
     <div className="projects-page">
       <div className="projects-header">
@@ -8,7 +9,9 @@ function Projects() {
           <p>Manage and organize all your projects.</p>
         </div>
 
-        <button className="create-project-btn">
+        <button className="create-project-btn"
+        onClick={() => navigate("/projects/create")}>
+
           + Create Project
         </button>
       </div>
