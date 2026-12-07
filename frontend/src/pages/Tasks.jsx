@@ -1,5 +1,8 @@
+import { useNavigate } from "react-router-dom";
+
 
 function Tasks() {
+    const navigate = useNavigate();
   return (
     <div className="tasks-page">
       <div className="tasks-header">
@@ -8,7 +11,8 @@ function Tasks() {
           <p>Manage and track all your tasks in one place.</p>
         </div>
 
-        <button className="create-project-btn">
+        <button  className="create-project-btn"
+        onClick={() => navigate("/projects/12345/tasks/create")}>
           + Create Task
         </button>
       </div>
