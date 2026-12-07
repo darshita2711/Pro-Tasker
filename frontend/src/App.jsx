@@ -1,50 +1,22 @@
 
-
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
-import RecentProjects from "./components/RecentProjects";
-import UpcomingTasks from "./components/UpcomingTasks";
+import Dashboard from "./pages/Dashboard";
+import Projects from "./pages/Projects";
 import "./App.css";
 
 function App() {
   return (
+    <BrowserRouter>
     <div className="app">
         <Navbar />
 
-      <main className="dashboard">
-        <div className="dashboard-header">
-          <div>
-            <h1>Welcome to Pro-Tasker!</h1>
-            <p>Manage your projects and tasks in one place.</p>
-          </div>
-
-          <button className="create-project-btn">
-            + Create Project
-          </button>
-        </div>
-
-        <div className="dashboard-cards">
-          <div className="dashboard-card">
-            <h3>Total Projects</h3>
-            <p>0</p>
-          </div>
-
-          <div className="dashboard-card">
-            <h3>Total Tasks</h3>
-            <p>0</p>
-          </div>
-
-          <div className="dashboard-card">
-            <h3>Completed Tasks</h3>
-            <p>0</p>
-          </div>
-        </div>
-
-        <RecentProjects />
-        <UpcomingTasks />
-
-
-      </main>
-    </div>
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/projects" element={<Projects />} />
+        </Routes>
+      </div>
+      </BrowserRouter>
   );
 }
 
