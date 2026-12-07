@@ -1,6 +1,7 @@
 
 import "./App.css";
 import Navbar from "./components/Navbar";
+import RecentProjects from "./components/RecentProjects";
 
 function App() {
   return (
@@ -36,75 +37,47 @@ function App() {
           </div>
         </div>
 
+        <RecentProjects />
 
-          {/* Recent Projects */}
-          <section className="recent-projects">
+          {/* Upcoming Tasks */}
+          <section className="upcoming-tasks">
             <div className="section-header">
-              <h2>Recent Projects</h2>
+              <h2>Upcoming Tasks</h2>
               <button className="view-all-btn">View All</button>
             </div>
 
-            <div className="project-list">
-              <div className="project-card">
-                <h3>Website Development</h3>
-                <p>Build a responsive company website.</p>
-                <span className="project-date">Created: Dec 5, 2026</span>
+            <div className="task-list">
+              <div className="task-card">
+                <div className="task-info">
+                  <h3>Design Homepage</h3>
+                  <p>Website Development</p>
+                </div>
+
+                <span className="task-priority high">High</span>
+                <span className="task-status pending">To Do</span>
               </div>
 
-              <div className="project-card">
-                <h3>Mobile App Development</h3>
-                <p>Develop a task management mobile app.</p>
-                <span className="project-date">Created: Dec 4, 2026</span>
+              <div className="task-card">
+                <div className="task-info">
+                  <h3>Build Login Page</h3>
+                  <p>Mobile App Development</p>
+                </div>
+
+                <span className="task-priority medium">Medium</span>
+                <span className="task-status progress">In Progress</span>
               </div>
 
-              <div className="project-card">
-                <h3>Portfolio Website</h3>
-                <p>Create a personal developer portfolio.</p>
-                <span className="project-date">Created: Dec 3, 2026</span>
+              <div className="task-card">
+                <div className="task-info">
+                  <h3>Complete Portfolio</h3>
+                  <p>Portfolio Website</p>
+                </div>
+
+                <span className="task-priority low">Low</span>
+                <span className="task-status completed">Done</span>
               </div>
             </div>
           </section>
-
-
-            {/* Upcoming Tasks */}
-            <section className="upcoming-tasks">
-              <div className="section-header">
-                <h2>Upcoming Tasks</h2>
-                <button className="view-all-btn">View All</button>
-              </div>
-
-              <div className="task-list">
-                <div className="task-card">
-                  <div className="task-info">
-                    <h3>Design Homepage</h3>
-                    <p>Website Development</p>
-                  </div>
-
-                  <span className="task-priority high">High</span>
-                  <span className="task-status pending">To Do</span>
-                </div>
-
-                <div className="task-card">
-                  <div className="task-info">
-                    <h3>Build Login Page</h3>
-                    <p>Mobile App Development</p>
-                  </div>
-
-                  <span className="task-priority medium">Medium</span>
-                  <span className="task-status progress">In Progress</span>
-                </div>
-
-                <div className="task-card">
-                  <div className="task-info">
-                    <h3>Complete Portfolio</h3>
-                    <p>Portfolio Website</p>
-                  </div>
-
-                  <span className="task-priority low">Low</span>
-                  <span className="task-status completed">Done</span>
-                </div>
-              </div>
-            </section>
 
 
       </main>
