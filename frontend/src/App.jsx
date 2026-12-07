@@ -5,6 +5,7 @@ import Dashboard from "./pages/Dashboard";
 import Projects from "./pages/Projects";
 import Tasks from "./pages/Tasks";
 import CreateProject from "./pages/CreateProject";
+import EditProject from "./pages/EditProject";
 import "./App.css";
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
           <Route path="/projects" element={<Projects />} />
           <Route path="/tasks" element={<Tasks />} />
           <Route path="/projects/create" element={<CreateProject />} />
+          <Route path="/projects/edit/:id" element={<EditProject />} />
         </Routes>
       </div>
       </BrowserRouter>
