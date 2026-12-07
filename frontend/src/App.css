@@ -1,0 +1,17 @@
+
+.app {
+  min-height: 100vh;
+  padding: 40px;
+  background-color: #f8fafc;
+  font-family: Arial, sans-serif;
+}
+
+.app h1 {
+  color: #1e293b;
+  font-size: 32px;
+}
+
+.app p {
+  color: #64748b;
+  font-size: 16px;
+}
