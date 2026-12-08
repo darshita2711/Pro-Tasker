@@ -53,12 +53,12 @@ function Register() {
 
         <form className="auth-form" onSubmit={handleSubmit}>
           <div className="form-group">
-            <label htmlFor="name">Full Name</label>
+            <label htmlFor="name">User Name</label>
             <input
               type="text"
               id="name"
               name="name"
-              placeholder="Enter your full name"
+              placeholder="Enter your user name"
               value={formData.name}
               onChange={handleChange}
               required
@@ -87,8 +87,13 @@ function Register() {
               placeholder="Create a password"
               value={formData.password}
               onChange={handleChange}
+              minLength={6}
               required
             />
+
+            <small className="password-hint">
+            Password must be at least 6 characters.
+            </small>
           </div>
             {error && <p className="error-message">{error}</p>}
           <button type="submit" className="auth-submit-btn" disabled={loading}>

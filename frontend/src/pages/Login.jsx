@@ -1,10 +1,50 @@
-import { Link,useLocation } from "react-router-dom";
+import { useState } from "react";
+import { Link,useLocation,useNavigate} from "react-router-dom";
+import { loginUser } from "../services/api";
 
 function Login() {
   const location = useLocation();
+  const navigate = useNavigate();
 //   console.log("Location state:", location.state); // Debugging line
   const registrationSuccess = location.state?.registered;
 
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+    });
+
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
+
+    // Update form values when the user types
+    function handleChange(event) {
+      const { name, value } = event.target;
+
+      setFormData({
+        ...formData,
+        [name]: value,
+      });
+    }
+    //submit login data to the backend
+    async function handleSubmit(event) {
+      event.preventDefault();
+
+        setError("");
+        setLoading(true);
+
+        try {
+            const result = await loginUser(formData);
+            console.log("Login successful:", result);
+
+            // Store the token in localStorage or a state management solution
+            localStorage.setItem("token", result.token);
+            navigate("/"); // Redirect to the dashboard or any other page after successful login
+        } catch (error) {
+            setError(error.message);
+        }finally {
+            setLoading(false);
+        }
+    }
   return (
     <div className="auth-page">
       <div className="auth-container">
@@ -17,7 +57,7 @@ function Login() {
         </div>
         )}
 
-        <form className="auth-form">
+        <form className="auth-form" onSubmit={handleSubmit}>
           <div className="form-group">
             <label htmlFor="email">Email Address</label>
             <input
@@ -25,6 +65,9 @@ function Login() {
               id="email"
               name="email"
               placeholder="Enter your email"
+              value={formData.email}
+              onChange={handleChange}
+              required
             />
           </div>
 
@@ -35,11 +78,15 @@ function Login() {
               id="password"
               name="password"
               placeholder="Enter your password"
+              value={formData.password}
+              onChange={handleChange}
+              required
             />
           </div>
+            {error && <p className="error-message">{error}</p>}
 
-          <button type="submit" className="auth-submit-btn">
-            Login
+          <button type="submit" className="auth-submit-btn" disabled={loading}>
+            {loading ? "Logging in..." : "Login"}
           </button>
         </form>
 
@@ -50,5 +97,4 @@ function Login() {
     </div>
   );
 }
-
 export default Login;

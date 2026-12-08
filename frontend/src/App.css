@@ -786,3 +786,9 @@
   font-size: 14px;
   margin: 20px 0;
 }
+
+.password-hint {
+  color: #64748b;
+  font-size: 12px;
+  margin-top: 6px;
+}
