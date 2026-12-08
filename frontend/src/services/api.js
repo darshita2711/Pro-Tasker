@@ -1,11 +1,13 @@
 const API_URL = import.meta.env.VITE_API_URL;
 
 // Common function to send API requests
-async function apiRequest(endpoint, method, data) {
+async function apiRequest(endpoint, method, data,token = null) {
   const response = await fetch(`${API_URL}${endpoint}`, {
     method: method,
     headers: {
       "Content-Type": "application/json",
+        ...(token && { Authorization: `Bearer ${token}` }),
+
     },
     body: data ? JSON.stringify(data) : undefined,
   });
@@ -18,7 +20,10 @@ async function apiRequest(endpoint, method, data) {
 
   return result;
 }
-
+// Get the authenticated user's details
+export function getMe(token) {
+  return apiRequest("/api/auth/me", "GET", null, token);
+}
 // Register a new user
 export function registerUser(userData) {
   return apiRequest("/api/auth/register", "POST", userData);

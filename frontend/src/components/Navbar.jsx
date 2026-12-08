@@ -4,7 +4,7 @@ import { useAuth } from "../context/AuthContext";
 
 function Navbar() {
   const navigate = useNavigate();
-  const { isAuthenticated, logout } = useAuth();
+  const { isAuthenticated, logout, loading, user } = useAuth();
 
     function handleLogout() {
     logout();
@@ -24,21 +24,36 @@ function Navbar() {
       </div>
 
      <div className="navbar-auth">
-      {isAuthenticated ? (
-          <button className="login-button" onClick={handleLogout}>
-            Logout
-          </button>
-        ) : (
-          <>
-        <button className="login-button" onClick={() => navigate("/login")}>
-          Login
-        </button>
-        <button className="register-button" onClick={() => navigate("/register")}>
-          Register
-        </button>
-      </>
-      )}
-     </div>
+  {loading ? (
+    <span>Loading...</span>
+  ) : isAuthenticated ? (
+    <>
+      <span className="user-name">
+        {user?.name || "User"}
+      </span>
+
+      <button className="login-button" onClick={handleLogout}>
+        Logout
+      </button>
+    </>
+  ) : (
+    <>
+      <button
+        className="login-button"
+        onClick={() => navigate("/login")}
+      >
+        Login
+      </button>
+
+      <button
+        className="register-button"
+        onClick={() => navigate("/register")}
+      >
+        Register
+      </button>
+    </>
+  )}
+  </div>
     </nav>
   );
 }
