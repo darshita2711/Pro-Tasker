@@ -1,10 +1,14 @@
 import { useState } from "react";
 import { Link,useLocation,useNavigate} from "react-router-dom";
 import { loginUser } from "../services/api";
+import { useAuth } from "../context/AuthContext";
+
+
 
 function Login() {
   const location = useLocation();
   const navigate = useNavigate();
+    const { login } = useAuth();
 //   console.log("Location state:", location.state); // Debugging line
   const registrationSuccess = location.state?.registered;
 
@@ -37,7 +41,10 @@ function Login() {
             console.log("Login successful:", result);
 
             // Store the token in localStorage or a state management solution
-            localStorage.setItem("token", result.token);
+            // localStorage.setItem("token", result.token);
+
+            login(result.token);
+
             navigate("/"); // Redirect to the dashboard or any other page after successful login
         } catch (error) {
             setError(error.message);
