@@ -1,6 +1,5 @@
 import { useNavigate } from "react-router-dom";
 
-
 function Tasks() {
     const navigate = useNavigate();
   return (
@@ -44,6 +43,25 @@ function Tasks() {
 
           <span className="task-priority high">High</span>
           <span className="task-status pending">To Do</span>
+
+           <div className="task-actions">
+  <button
+    className="edit-task-btn"
+    onClick={() =>
+      navigate("/projects/12345/tasks/edit/67890")
+    }
+  >
+    Edit
+  </button>
+
+  <button
+    className="delete-task-btn"
+    onClick={() => alert("Delete functionality coming soon!")}
+  >
+    Delete
+  </button>
+</div>
+
         </div>
 
         <div className="task-card">

@@ -610,3 +610,47 @@
   outline: none;
   border-color: #4f46e5;
 }
+
+
+/* Task Action Buttons */
+
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.edit-task-btn,
+.delete-task-btn {
+  padding: 9px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.edit-task-btn {
+  background-color: #eef2ff;
+  color: #4f46e5;
+  border: 1px solid #c7d2fe;
+}
+
+.edit-task-btn:hover {
+  background-color: #e0e7ff;
+}
+
+.delete-task-btn {
+  background-color: #fff1f2;
+  color: #e11d48;
+  border: 1px solid #fecdd3;
+}
+
+.delete-task-btn:hover {
+  background-color: #ffe4e6;
+}
+
+@media (max-width: 480px) {
+  .task-actions {
+    width: 100%;
+  }
+}

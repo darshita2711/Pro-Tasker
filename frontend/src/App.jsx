@@ -8,6 +8,7 @@ import CreateProject from "./pages/CreateProject";
 import EditProject from "./pages/EditProject";
 import CreateTask from "./pages/CreateTask";
 import EditTask from "./pages/EditTask";
+import Login from "./pages/Login";
 import "./App.css";
 
 function App() {
@@ -24,6 +25,7 @@ function App() {
           <Route path="/projects/edit/:id" element={<EditProject />} />
           <Route path="/projects/:id/tasks/create" element={<CreateTask />} />
           <Route path="/projects/:projectId/tasks/edit/:taskId" element={<EditTask />} />
+          <Route path="/login" element={<Login />} />
         </Routes>
       </div>
       </BrowserRouter>
