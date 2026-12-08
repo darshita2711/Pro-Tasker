@@ -10,6 +10,7 @@ import CreateTask from "./pages/CreateTask";
 import EditTask from "./pages/EditTask";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import ProjectDetails from "./pages/ProjectDetails";
 import "./App.css";
 
 function App() {
@@ -28,6 +29,7 @@ function App() {
           <Route path="/projects/:projectId/tasks/edit/:taskId" element={<EditTask />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/projects/:id" element={<ProjectDetails />} />
         </Routes>
       </div>
       </BrowserRouter>

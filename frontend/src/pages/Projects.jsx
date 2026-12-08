@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+
 function Projects() {
     const navigate = useNavigate();
   return (
@@ -21,6 +22,13 @@ function Projects() {
           <h3>Website Development</h3>
           <p>Build a responsive company website.</p>
           <span>Created: Dec 5, 2026</span>
+
+          <button
+          className="view-project-btn"
+          onClick={() => navigate("/projects/12345")}
+        >
+          View Project
+        </button>
         </div>
 
         <div className="project-card">
