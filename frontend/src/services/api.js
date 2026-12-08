@@ -80,3 +80,34 @@ export function createTask(projectId, taskData, token) {
     token
   );
 }
+
+
+ // Get one task
+export function getTask(projectId, taskId, token) {
+  return apiRequest(
+    `/api/tasks/${projectId}/${taskId}`,
+    "GET",
+    null,
+    token
+  );
+}
+
+// Update a task
+export function updateTask(projectId, taskId, taskData, token) {
+  return apiRequest(
+    `/api/tasks/${projectId}/${taskId}`,
+    "PUT",
+    taskData,
+    token
+  );
+}
+
+// Delete a task
+export function deleteTask(projectId, taskId, token) {
+  return apiRequest(
+    `/api/tasks/${projectId}/${taskId}`,
+    "DELETE",
+    null,
+    token
+  );
+}
