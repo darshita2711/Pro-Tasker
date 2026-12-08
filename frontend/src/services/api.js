@@ -33,3 +33,19 @@ export function registerUser(userData) {
 export function loginUser(userData) {
   return apiRequest("/api/auth/login", "POST", userData);
 }
+
+
+// Get all projects belonging to the logged-in user
+export function getProjects(token) {
+  return apiRequest("/api/projects", "GET", null, token);
+}
+
+// Create a new project
+export function createProject(projectData, token) {
+  return apiRequest("/api/projects", "POST", projectData, token);
+}
+
+// Delete a project
+export function deleteProject(projectId, token) {
+  return apiRequest(`/api/projects/${projectId}`, "DELETE", null, token);
+}
