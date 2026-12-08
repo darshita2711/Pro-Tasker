@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { getProjects } from "../services/api";
+import { getProjects, deleteProject } from "../services/api";
 import { useAuth } from "../context/AuthContext";
 
 function Projects() {
@@ -12,25 +12,44 @@ function Projects() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    async function fetchProjects() {
-      try {
-        const result = await getProjects(token);
-
-        setProjects(
-          Array.isArray(result) ? result : result.projects || []
-        );
-      } catch (error) {
-        setError(error.message);
-      } finally {
-        setLoading(false);
-      }
+  async function fetchProjects() {
+    try {
+      const result = await getProjects(token);
+      setProjects(
+        Array.isArray(result) ? result : result.projects || []
+      );
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setLoading(false);
     }
+  }
 
+  useEffect(() => {
     if (token) {
       fetchProjects();
     }
   }, [token]);
+
+  async function handleDelete(projectId) {
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this project?"
+    );
+
+    if (!confirmed) return;
+
+    try {
+      await deleteProject(projectId, token);
+
+      setProjects((previousProjects) =>
+        previousProjects.filter(
+          (project) => project._id !== projectId
+        )
+      );
+    } catch (error) {
+      setError(error.message);
+    }
+  }
 
   return (
     <div className="projects-page">
@@ -68,12 +87,32 @@ function Projects() {
               {new Date(project.createdAt).toLocaleDateString()}
             </span>
 
-            <button
-              className="view-project-btn"
-              onClick={() => navigate(`/projects/${project._id}`)}
-            >
-              View Project
-            </button>
+            <div className="project-actions">
+              <button
+                className="view-project-btn"
+                onClick={() =>
+                  navigate(`/projects/${project._id}`)
+                }
+              >
+                View Project
+              </button>
+
+              <button
+                className="edit-btn"
+                onClick={() =>
+                  navigate(`/projects/edit/${project._id}`)
+                }
+              >
+                Edit
+              </button>
+
+              <button
+                className="delete-btn"
+                onClick={() => handleDelete(project._id)}
+              >
+                Delete
+              </button>
+            </div>
           </div>
         ))}
       </div>

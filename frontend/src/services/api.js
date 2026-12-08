@@ -49,3 +49,18 @@ export function createProject(projectData, token) {
 export function deleteProject(projectId, token) {
   return apiRequest(`/api/projects/${projectId}`, "DELETE", null, token);
 }
+
+// Update an existing project
+export function updateProject(projectId, projectData, token) {
+  return apiRequest(
+    `/api/projects/${projectId}`,
+    "PUT",
+    projectData,
+    token
+  );
+}
+
+// Get one project by ID
+export function getProject(projectId, token) {
+  return apiRequest(`/api/projects/${projectId}`, "GET", null, token);
+}

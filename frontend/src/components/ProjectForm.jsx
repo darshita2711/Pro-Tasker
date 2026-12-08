@@ -1,10 +1,10 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { createProject } from "../services/api";
+import { createProject, updateProject } from "../services/api";
 import { useAuth } from "../context/AuthContext";
 
-function ProjectForm() {
+function ProjectForm({ project, isEdit = false }) {
   const navigate = useNavigate();
   const { token } = useAuth();
 
@@ -15,6 +15,16 @@ function ProjectForm() {
 
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  // Fill the form when editing an existing project
+  useEffect(() => {
+    if (project) {
+      setFormData({
+        name: project.name || "",
+        description: project.description || "",
+      });
+    }
+  }, [project]);
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -32,7 +42,11 @@ function ProjectForm() {
     setLoading(true);
 
     try {
-      await createProject(formData, token);
+      if (isEdit) {
+        await updateProject(project._id, formData, token);
+      } else {
+        await createProject(formData, token);
+      }
 
       navigate("/projects");
     } catch (error) {
@@ -44,8 +58,13 @@ function ProjectForm() {
 
   return (
     <div className="project-form-container">
-      <h2>Create New Project</h2>
-      <p>Enter your project details below.</p>
+      <h2>{isEdit ? "Edit Project" : "Create New Project"}</h2>
+
+      <p>
+        {isEdit
+          ? "Update your project details below."
+          : "Enter your project details below."}
+      </p>
 
       <form className="project-form" onSubmit={handleSubmit}>
         <div className="form-group">
@@ -88,9 +107,13 @@ function ProjectForm() {
           <button
             type="submit"
             className="create-project-btn"
-            disabled={loading}
+            disabled={loading || (isEdit && !project)}
           >
-            {loading ? "Creating..." : "Create Project"}
+            {loading
+              ? "Saving..."
+              : isEdit
+                ? "Save Changes"
+                : "Create Project"}
           </button>
         </div>
       </form>
