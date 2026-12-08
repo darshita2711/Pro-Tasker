@@ -1,11 +1,21 @@
-import { Link } from "react-router-dom";
+import { Link,useLocation } from "react-router-dom";
 
 function Login() {
+  const location = useLocation();
+//   console.log("Location state:", location.state); // Debugging line
+  const registrationSuccess = location.state?.registered;
+
   return (
     <div className="auth-page">
       <div className="auth-container">
         <h1>Welcome Back!</h1>
         <p>Login to continue to Pro-Tasker.</p>
+
+        {registrationSuccess && (
+        <div className="auth-success">
+            Registration successful! Please log in.
+        </div>
+        )}
 
         <form className="auth-form">
           <div className="form-group">
