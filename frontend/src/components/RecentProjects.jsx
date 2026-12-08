@@ -1,36 +1,49 @@
 
-function RecentProjects() {
+import { useNavigate } from "react-router-dom";
+
+function RecentProjects({ projects = [] }) {
+  const navigate = useNavigate();
+
   return (
     <section className="recent-projects">
       <div className="section-header">
         <h2>Recent Projects</h2>
-        <button className="view-all-btn">View All</button>
+
+        <button
+          className="view-all-btn"
+          onClick={() => navigate("/projects")}
+        >
+          View All
+        </button>
       </div>
 
       <div className="project-list">
-        <div className="project-card">
-          <h3>Website Development</h3>
-          <p>Build a responsive company website.</p>
-          <span className="project-date">
-            Created: Dec 5, 2026
-          </span>
-        </div>
+        {projects.length === 0 ? (
+          <p>No projects available yet.</p>
+        ) : (
+          projects.map((project) => (
+            <div
+              className="project-card"
+              key={project._id}
+            >
+              <h3>{project.name}</h3>
 
-        <div className="project-card">
-          <h3>Mobile App Development</h3>
-          <p>Develop a task management mobile app.</p>
-          <span className="project-date">
-            Created: Dec 4, 2026
-          </span>
-        </div>
+              <p>{project.description}</p>
 
-        <div className="project-card">
-          <h3>Portfolio Website</h3>
-          <p>Create a personal developer portfolio.</p>
-          <span className="project-date">
-            Created: Dec 3, 2026
-          </span>
-        </div>
+              <span className="project-date">
+                Created:{" "}
+                {new Date(project.createdAt).toLocaleDateString()}
+              </span>
+
+              <button
+                className="view-project-btn"
+                onClick={() => navigate(`/projects/${project._id}`)}
+              >
+                View Project
+              </button>
+            </div>
+          ))
+        )}
       </div>
     </section>
   );

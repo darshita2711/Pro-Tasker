@@ -1,41 +1,56 @@
-function UpcomingTasks() {
+
+import { useNavigate } from "react-router-dom";
+
+function UpcomingTasks({ tasks = [] }) {
+  const navigate = useNavigate();
+
   return (
     <section className="upcoming-tasks">
       <div className="section-header">
         <h2>Upcoming Tasks</h2>
-        <button className="view-all-btn">View All</button>
+
+        <button
+          className="view-all-btn"
+          onClick={() => navigate("/tasks")}
+        >
+          View All
+        </button>
       </div>
 
       <div className="task-list">
-        <div className="task-card">
-          <div className="task-info">
-            <h3>Design Homepage</h3>
-            <p>Website Development</p>
-          </div>
+        {tasks.length === 0 ? (
+          <p>No upcoming tasks available.</p>
+        ) : (
+          tasks.map((task) => (
+            <div className="task-card" key={task._id}>
+              <div className="task-info">
+                <h3>{task.title}</h3>
+                <p>{task.projectName}</p>
+              </div>
 
-          <span className="task-priority high">High</span>
-          <span className="task-status pending">To Do</span>
-        </div>
+              <span
+                className={`task-priority ${task.priority?.toLowerCase()}`}
+              >
+                {task.priority}
+              </span>
 
-        <div className="task-card">
-          <div className="task-info">
-            <h3>Build Login Page</h3>
-            <p>Mobile App Development</p>
-          </div>
+              <span className="task-status">
+                {task.status}
+              </span>
 
-          <span className="task-priority medium">Medium</span>
-          <span className="task-status progress">In Progress</span>
-        </div>
-
-        <div className="task-card">
-          <div className="task-info">
-            <h3>Complete Portfolio</h3>
-            <p>Portfolio Website</p>
-          </div>
-
-          <span className="task-priority low">Low</span>
-          <span className="task-status completed">Done</span>
-        </div>
+              <button
+                className="edit-task-btn"
+                onClick={() =>
+                  navigate(
+                    `/projects/${task.projectId}/tasks/edit/${task._id}`
+                  )
+                }
+              >
+                Edit
+              </button>
+            </div>
+          ))
+        )}
       </div>
     </section>
   );
