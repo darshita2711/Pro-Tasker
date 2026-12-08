@@ -1,31 +1,106 @@
+import { useNavigate, useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { getProject, getTasks } from "../services/api";
+import { useAuth } from "../context/AuthContext";
+
 function ProjectDetails() {
+const navigate = useNavigate();
+  const { id } = useParams();
+  const { token } = useAuth();
+
+  const [project, setProject] = useState(null);
+  const [tasks, setTasks] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [tasksLoading, setTasksLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  // Fetch project details
+  useEffect(() => {
+    async function fetchProject() {
+      try {
+        const result = await getProject(id, token);
+        setProject(result.project || result);
+      } catch (error) {
+        setError(error.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    if (token && id) {
+      fetchProject();
+    }
+  }, [id, token]);
+
+  // Fetch tasks for this project
+  useEffect(() => {
+    async function fetchTasks() {
+      try {
+        const result = await getTasks(id, token);
+
+        setTasks(
+          Array.isArray(result) ? result : result.tasks || []
+        );
+      } catch (error) {
+        setError(error.message);
+      } finally {
+        setTasksLoading(false);
+      }
+    }
+
+    if (token && id) {
+      fetchTasks();
+    }
+  }, [id, token]);
+
+  // Conditional returns come after all hooks
+  if (loading) {
+    return <p>Loading project...</p>;
+  }
+
+  if (error) {
+    return <p className="error-message">{error}</p>;
+  }
+
+  if (!project) {
+    return <p>Project not found.</p>;
+  }
+
   return (
     <div className="projects-page">
       <div className="projects-header">
         <div>
-          <h1>Website Development</h1>
-          <p>Build a responsive company website.</p>
+          <h1>{project.name}</h1>
+          <p>{project.description}</p>
         </div>
-
-        <button className="create-project-btn">
-          + Create Task
-        </button>
+        <button
+    className="create-project-btn"
+    onClick={() =>
+      navigate(`/projects/${project._id}/tasks/create`)
+    }
+  >
+    + Create Task
+  </button>
       </div>
 
       <div className="tasks-container">
-        <div className="task-card">
-          <h3>Design Homepage</h3>
-          <p>Create the homepage layout.</p>
-          <span>High Priority</span>
-          <span>To Do</span>
-        </div>
+        <h2>Project Tasks</h2>
 
-        <div className="task-card">
-          <h3>Build Login Page</h3>
-          <p>Develop the login interface.</p>
-          <span>Medium Priority</span>
-          <span>In Progress</span>
-        </div>
+        {tasksLoading && <p>Loading tasks...</p>}
+
+        {!tasksLoading && tasks.length === 0 && (
+          <p>No tasks have been created for this project yet.</p>
+        )}
+
+        {!tasksLoading &&
+          tasks.map((task) => (
+            <div className="task-card" key={task._id}>
+              <h3>{task.title}</h3>
+              <p>{task.description}</p>
+              <span>{task.priority} Priority</span>
+              <span>{task.status}</span>
+            </div>
+          ))}
       </div>
     </div>
   );

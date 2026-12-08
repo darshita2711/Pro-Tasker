@@ -64,3 +64,19 @@ export function updateProject(projectId, projectData, token) {
 export function getProject(projectId, token) {
   return apiRequest(`/api/projects/${projectId}`, "GET", null, token);
 }
+
+
+// Get all tasks belonging to a project
+export function getTasks(projectId, token) {
+  return apiRequest(`/api/tasks/${projectId}`, "GET", null, token);
+}
+
+// Create a task inside a project
+export function createTask(projectId, taskData, token) {
+  return apiRequest(
+    `/api/tasks/${projectId}`,
+    "POST",
+    taskData,
+    token
+  );
+}

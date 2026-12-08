@@ -33,7 +33,7 @@ function App() {
           <Route path="/tasks" element={<Tasks />} />
           <Route path="/projects/create" element={<CreateProject />} />
           <Route path="/projects/edit/:id" element={<EditProject />} />
-          <Route path="/projects/:id/tasks/create" element={<CreateTask />} />
+          <Route path="/projects/:projectId/tasks/create" element={<CreateTask />} />
           <Route path="/projects/:projectId/tasks/edit/:taskId" element={<EditTask />} />
           
           <Route path="/projects/:id" element={<ProjectDetails />} />
