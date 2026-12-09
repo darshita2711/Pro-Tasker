@@ -84,14 +84,15 @@ Navigate to the backend folder:
 cd backend
 npm install
 ```
-
 Create a `.env` file inside the backend folder:
 
 ```env
 PORT=5000
-MONGO_URI=your_mongodb
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+```
 
-## API Endpoints
+## Backend API Endpoints
 
 Pro-Tasker provides REST API endpoints for authentication, project management, and task management.
 
@@ -108,7 +109,7 @@ Pro-Tasker provides REST API endpoints for authentication, project management, a
 | Method | Endpoint | Description | Authentication |
 |---|---|---|---|
 | POST | `/api/projects` | Create a new project | Yes |
-| GET | `/api/projects` | Get all projects belonging to the logged-in user | Yes |
+| GET | `/api/projects` | Get all user projects | Yes |
 | GET | `/api/projects/:id` | Get a specific project | Yes |
 | PUT | `/api/projects/:id` | Update a project | Yes |
 | DELETE | `/api/projects/:id` | Delete a project | Yes |
@@ -117,18 +118,16 @@ Pro-Tasker provides REST API endpoints for authentication, project management, a
 
 | Method | Endpoint | Description | Authentication |
 |---|---|---|---|
-| POST | `/api/tasks/:projectId` | Create a task inside a project | Yes |
-| GET | `/api/tasks/:projectId` | Get all tasks belonging to a project | Yes |
+| POST | `/api/tasks/:projectId` | Create a task | Yes |
+| GET | `/api/tasks/:projectId` | Get all project tasks | Yes |
 | GET | `/api/tasks/:projectId/:taskId` | Get a specific task | Yes |
 | PUT | `/api/tasks/:projectId/:taskId` | Update a task | Yes |
 | DELETE | `/api/tasks/:projectId/:taskId` | Delete a task | Yes |
 
-### Authentication
+### Authentication Header
 
-Protected endpoints require a valid JWT access token in the request header:
+Protected endpoints require a JWT token:
 
 ```http
 Authorization: Bearer YOUR_JWT_TOKEN
 ```
-
-Replace `:id`, `:projectId`, and `:taskId` with the actual MongoDB document IDs.
