@@ -6,8 +6,8 @@ Users can create an account, log in securely, create and manage projects, organi
 
 ## Live Application
 
-- **Frontend:** [Pro-Tasker Live Demo]https://pro-tasker-oo4j.onrender.com/
-- **Backend API:** [Pro-Tasker Backend]https://pro-tasker-backend-juce.onrender.com/
+- **Frontend:** [Pro-Tasker Live Demo](https://pro-tasker-oo4j.onrender.com/)
+- **Backend API:** [Pro-Tasker Backend](https://pro-tasker-backend-juce.onrender.com/)
 
 ## Features
 
@@ -72,7 +72,7 @@ capstone-project/
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/darshita2711/Pro-Tasker.git
 cd capstone-project
 ```
 
